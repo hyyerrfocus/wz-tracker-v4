@@ -1,9 +1,10 @@
 // World Zero wiki content — curated from the Master Knowledge File v3.8
 // (Nov 15, 2026), the May 2025 CommunityOne guide, the full Discord
-// #game-news chronicle (Oct 2025 – Nov 2026), and the Fandom Mounts page
+// #game-news chronicle (Oct 2025 – Dec 2026), and the Fandom Mounts page
 // (Dec 6, 2026). Every claim was spot-checked against the source files.
-// Rules: no trading values anywhere, no exploiter content, no Christmas
-// Dec 11 event. Where the sources disagree the tab states both figures.
+// Rules: no trading values anywhere, no exploiter content. The Christmas
+// Dec 11, 2026 event is included from the official Dec 4, 2026 announcement.
+// Where the sources disagree the tab states both figures.
 // The tracker's live point model is canonical for point figures.
 
 import { PERKS, PET_SKILLS, PRESTIGE_TABLE, T5_MATERIALS } from './gear';
@@ -191,6 +192,7 @@ export const GAME_INFO: InfoSection[] = [
       'Gold is the in-game currency (combat, quests, dungeons, world events). Crystals are bought with Robux and spent on battlepasses, Cash Shop items, tier skips, outfit slots and perk rerolls — first-time crystal purchases get a bonus, and events sometimes run 20% off sales.',
       'Empowering lets you upgrade gear; Empowering Stones and Unravel Stones drop from dungeons. Loot has a preview before you accept it, and the completion screen can fast-equip better gear.',
       'Pet tip from the May 2025 guide: pets matter more than most new players think — feed them candy, fuse them, and cap your equipped perks early.',
+      'Collection Book (added Dec 4, 2026): scroll to the bottom of the Quests menu to find it. It holds long-term milestones and achievements with special rewards for completing them.',
     ],
   },
   {
@@ -262,6 +264,7 @@ export const GAME_INFO: InfoSection[] = [
       'Fusion rerolls cost Gold (changed Jan 2, 2026). First reroll is free.',
       'Tier 5 perks roll a set number of tiers: Attack UP 2–5, Crit Stack 2–4, Elemental Resistance 2–5, Gold Hoarder 2–4, HP UP / Vitality 2–4, Resist Burn/Frost/Knockdown/Poison 2–4.',
       'T5 materials drop per world — see the table. Some are quest rewards, some are boss drops, some are world-event rewards.',
+      'Charms: the Disco Ball Charm (Nov 25, 2026) has a 10% drop chance from DJ Funk, who can spawn in Pinata Parties. It replaces your ultimate ability with the "Boogie Bomb" ability.',
     ],
     tables: [t5MaterialsTable()],
     callouts: [
@@ -336,6 +339,8 @@ export const GAME_INFO: InfoSection[] = [
       'Pet Adventures (added Sep 25, 2026): send pets on adventures for rewards. Details are in the file\'s §IX.',
       'Pets have Offensive, Support and Special skills with real numbers — see the table. Skill icons exist for Bite, Fireball and Heal Pulse; no pet creature portraits exist on either wiki.',
       'Pets can also carry perks: Boss Bane, Elite Assassin, Mob Slayer, Oblivion, Vampiric, Ferocious, Attack UP, HP UP / Vitality and Elemental Resistance all have pet ranges.',
+      'Thanksgiving (Nov 20, 2026): the Turkey Pet, Cooked Turkey Mount and Turkey Wings come from the Thanksgiving mini quests, and the rare Turkey Leg Weapon Skin comes from the limited-time Thanksgiving Pet Adventure. The Reset Quests button lets you redo the Thanksgiving quests for 100 Crystals.',
+      'Reindeer Pet — Holiday Blanket merch, returning Dec 4, 2026.',
     ],
     tables: [petSkillsTable()],
   },
@@ -369,7 +374,7 @@ export const GAME_INFO: InfoSection[] = [
     id: 'mounts',
     title: 'Mounts',
     subtitle: 'Every mount by name — Cash Shop, battlepass, events, quests and guild rewards',
-    intro: '186 mounts listed by name, from the Fandom Mounts page and the knowledge file. Search or filter the table below to find one.',
+    intro: `${MOUNTS.length} mounts listed by name, from the Fandom Mounts page and the knowledge file. Search or filter the table below to find one.`,
     tables: [mountsTable()],
   },
   {
@@ -380,6 +385,7 @@ export const GAME_INFO: InfoSection[] = [
     items: [
       'Weapon skins are per weapon type — a skin only works on its own weapon. Costumes are outfits; accessories are hats, capes and extras. Auras are visual effects on your weapon or character.',
       'Cosmetic chests have very common through ultra rare tiers. Some chests are event-only and return each year; some are one-time.',
+      '#AURORA hexcode (Dec 4, 2026): makes cosmetics flow between Green, Blue and Lavender. It can be obtained through all random dyed items until the end of the Christmas Event, and the Daily Cash Shop ran an #AURORA Week with all daily items in #AURORA hex.',
     ],
     catalog: 'cosmetics',
   },
@@ -407,6 +413,8 @@ export const GAME_INFO: InfoSection[] = [
       'Guild Hall (added Jan 23, 2026): a shared guild space. Player housing (added May 29, 2026) is separate — your own home.',
       'PvP revamp (May 8, 2026): PvP Coins, unclaimed-coin perks (Duelist, Unstoppable), and PvP-specific perks (Reckless, Comeback, Relentless, Survivor, Executioner).',
       'VIP+ (added Apr 3, 2026) is the premium membership tier; the old VIP (799 Robux) is the earlier tier.',
+      'VIP+ rewards: the Zero Serpent is the 9-month VIP+ reward (Nov 20, 2026).',
+      'Season 23 is Fire vs Ice (Nov 13, 2026): guild leaders pick Fire or Ice to represent on the global leaderboard — the pick is just for fun and does not impact gameplay or rewards. Top 3 guilds earn exclusive titles; Top 100 guilds earn the two Elemental Mounts. One guild quest every day gives a bonus of 25 Points and 5 Coins. Guild Coins save between seasons.',
       'Seasons last 2 weeks (the old May 2025 guide\'s "3 weeks" is out of date).',
     ],
   },
@@ -419,6 +427,8 @@ export const GAME_INFO: InfoSection[] = [
       'Premium track costs 2,000 crystals and is refundable in full by Rank 25. Tier skips cost 500 crystals each; a reset costs 1,000 crystals after completion.',
       'The Starter Pass lasts 7 days and has 15 tiers. Mounts are typically Premium Rank 30 and Free Rank 100.',
       'Battlepass rewards include mounts, costumes, weapon skins, auras, crystals and gold.',
+      'Fire vs Ice Battlepass (Season 23, Nov 13, 2026): pick the FIRE track for Fire accessories, weapon skins and mount, or the ICE track for Ice accessories, weapon skins and mount. Buy both tracks to get both sets of rewards. Crystals on the Premium Track are obtained only once. Collect Frost Fire to finish Battlepass ranks for exclusive rewards.',
+      'Battlepasses can now be reset after finishing the main track: 15 ranks for guild passes, 30 for event passes.',
       'Season 23\'s battlepass ended with the season on Nov 27, 2026.',
     ],
   },
@@ -438,10 +448,10 @@ export const GAME_INFO: InfoSection[] = [
   {
     id: 'codes',
     title: 'Codes',
-    subtitle: 'Active codes as of Nov 14, 2026',
-    intro: 'Codes are redeemed in-game for crystals, Guild Coins, mounts and cosmetics. This list is from Nov 14, 2026. Codes expire without notice.',
+    subtitle: 'Active codes as of Dec 4, 2026',
+    intro: 'Codes are redeemed in-game for crystals, Guild Coins, mounts and cosmetics. Updated Dec 4, 2026 with the latest official announcements. Codes expire without notice — verify before use.',
     items: [
-      'THANKFUL — 50 Crystals. 4KREACTIONS — 300 Crystals. SEASON23 — 50 Guild Coins.',
+      'THANKFUL — 100 Crystals. 4KREACTIONS — 300 Crystals. SEASON23 — 50 Guild Coins. HOLIDAYHYPE — random dyed Evil Gingerbread Man.',
       'FREEMOUNT — Snakehound mount (random color). SUMMERHYPE — Beach Ball mount. JIMOTHY — Jimothy mount.',
       '925KLIKES — listed as expired in the file, but the official Roblox description still prints it as active.',
       'Expired as of Nov 14, 2026: 900KLIKES, 875KLIKES, 850KLIKES, 825KLIKES, 800KLIKES, 775KLIKES, 750KLIKES, 725KLIKES, 700KLIKES, 675KLIKES, 650KLIKES, 625KLIKES, 600KLIKES, 575KLIKES, 550KLIKES, 525KLIKES, 500KLIKES, 475KLIKES, 450KLIKES, 425KLIKES, 400KLIKES, 375KLIKES, 350KLIKES, 325KLIKES, 300KLIKES, 275KLIKES, 250KLIKES, 225KLIKES, 200KLIKES, 175KLIKES, 150KLIKES, 125KLIKES, 100KLIKES.',
@@ -451,7 +461,7 @@ export const GAME_INFO: InfoSection[] = [
     id: 'events',
     title: 'Events & Updates',
     subtitle: 'Full chronicle — Oct 2025 to Nov 2026',
-    intro: 'Every dated announcement from the Discord #game-news chronicle, newest first. 144 announcements, Oct 9, 2025 – Nov 13, 2026.',
+    intro: `Every dated announcement from the Discord #game-news chronicle, newest first. ${TIMELINE.length} announcements, Oct 9, 2025 – Dec 4, 2026.`,
     tables: [timelineTable()],
   },
   {

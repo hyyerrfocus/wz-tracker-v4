@@ -5,8 +5,24 @@ export interface TimelineEvent {
 
 export const TIMELINE: TimelineEvent[] = [
   {
+    date: "2026-12-04",
+    text: "Christmas arrives Dec 11. Code HOLIDAYHYPE gives a random dyed Evil Gingerbread Man, and the Holiday Portal is open for event sign-ups. New Christmas Hype Quests run for a limited time, Present Headed monsters drop rewards, and all mobs have a chance to spawn with a Present Head. The new #AURORA hexcode makes cosmetics flow between Green, Blue and Lavender and can be obtained through all random dyed items until the end of the Christmas Event, with the Daily Cash Shop running an #AURORA Week. New Christmas Furniture arrives in the Furniture Shop. The new Collection Book menu sits at the bottom of the Quests menu with long-term milestones, achievements and special rewards. New merch: the Taurha Poster awards the exclusive Taurha Mount, and the returning Holiday Blanket awards the exclusive Reindeer Pet. Quality of life: invite friends right from Dungeon Select and from the Dungeon End Screen. Bug fixes: various dupe methods and exploits fixed, and Special Hex animations now show correctly in UI.",
+  },
+  {
+    date: "2026-12-01",
+    text: "The Advent Calendar is back: log in every day to claim a reward, running until Dec 25. Bug fixes: Developer Gift 2 no longer gives dyed titles, and Elemental Mounts are now the correct rarity.",
+  },
+  {
+    date: "2026-11-25",
+    text: "Black Friday: crystals are 20% off, crystal bonuses are reset, and the new Voidstar Girl and Voidstar Circle join the crystal bonuses until Monday. DJ Funk can now spawn in Pinata Parties with a 10% chance to drop the Disco Ball Charm, which replaces your ultimate ability with the Boogie Bomb ability. The Black Friday bundle adds the Lunar Moon Mount, Dark Slime Mount and Noctarius Mount. The Black Market returns and disappears in 2 days. Coming Friday: the new Ozzy Mount, each purchase in a random color, and a BLACKED OUT hex weekend in the Cash Shop.",
+  },
+  {
+    date: "2026-11-20",
+    text: "Thanksgiving mini quests arrive: code THANKFUL gives 100 Crystals, and completing the quests earns the Turkey Pet, Cooked Turkey Mount and Turkey Wings, with a new Reset Quests button to redo them for 100 Crystals. A limited-time Thanksgiving Pet Adventure offers the rare Turkey Leg Weapon Skin. The Cash Shop adds a Fall Hoodie, Pilgrim Suit and Dress, and the Turkey Mount, all for a limited time, plus Daily Shop costumes Fire Punk Male and Female, and a new Cuteness Overload rotating category in the Furniture Shop. The Zero Serpent is now a VIP+ reward at 9 months. The Black Friday merch sale ends Dec 2. Quality of life: updated Sell Shop, Egg Shop, Classes, Recycler, Pet Fusion and Pet Incubator UIs.",
+  },
+  {
     date: "2026-11-13",
-    text: "Guild Season 23 begins. The Fire vs Ice Battlepass lets guilds pick the FIRE track or the ICE track, collecting Frost Fire to finish ranks, with Top 3 guilds earning exclusive titles and Top 100 guilds earning two exclusive Elemental Mounts, a Fire Elemental and an Ice Elemental. Battlepasses can now be reset after finishing the main track, 15 ranks for guild passes and 30 for event passes.",
+    text: "Guild Season 23 starts now. The Fire vs Ice Battlepass lets guilds pick the FIRE track or the ICE track, collecting Frost Fire to finish ranks, with Top 3 guilds earning exclusive titles and Top 100 guilds earning two exclusive Elemental Mounts, a Fire Elemental and an Ice Elemental. Battlepasses can now be reset after finishing the main track, 15 ranks for guild passes and 30 for event passes. Code SEASON23 gives 50 Guild Coins. Guild leaders pick Fire or Ice to represent on the global leaderboard, just for fun — it does not impact gameplay or rewards. One guild quest every day gives a bonus of 25 Points and 5 Coins, and Guild Coins save between seasons. Crystals on the Premium Track are obtained only once, and buying both tracks gives both sets of rewards.",
   },
   {
     date: "2026-11-09",
