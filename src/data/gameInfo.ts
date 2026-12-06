@@ -7,7 +7,7 @@
 // Where the sources disagree the tab states both figures.
 // The tracker's live point model is canonical for point figures.
 
-import { PERKS, PET_SKILLS, PRESTIGE_TABLE, T5_MATERIALS } from './gear';
+import { PERKS, PET_SKILLS, PET_SKILL_TIERS, PRESTIGE_TABLE, T5_MATERIALS } from './gear';
 import { MOUNTS } from './mounts';
 import { TIMELINE, SEASONS } from './events';
 
@@ -102,6 +102,95 @@ function petSkillsTable(): InfoTable {
     note: 'Skill numbers are from the file.',
   };
 }
+
+function petSkillTiersTable(): InfoTable {
+  const tierLabel: Record<string, string> = {
+    S: 'S — Speedrun Meta',
+    'S-': 'S- — Borderline',
+    A: 'A — Solid',
+    B: 'B — Viable',
+    C: 'C — Weak',
+    D: 'D — Terrible',
+    F: 'F — Useless',
+  };
+  return {
+    title: 'Pet skill tier list — May 2025',
+    columns: ['Skill', 'Tier', 'Obtainability', 'Notes'],
+    rows: PET_SKILL_TIERS.map((s) => [s.name, tierLabel[s.tier] ?? s.tier, s.stars, s.desc]),
+    note: 'From the "World//Zero Tier Lists" doc, captured June 16, 2025 (the class list in the same doc was last updated May 24, 2025). Stars show how easy a skill is to obtain, not in-game rarity. The list predates Leviathan, Starbreaker and Crusader and the Oct 30, 2026 balance changes — a dated snapshot, not current advice. Dragon Breath and Boulder Stance are marked "No Longer Obtainable" in the list. An earlier April 26, 2025 capture had Energy Charger in S and no Tough Love; by June, Tough Love is in S and Energy Charger (as Galactic Charger / Energy Charger) is in S-.',
+  };
+}
+
+function classTierTable(): InfoTable {
+  return {
+    title: 'Class tier list — May 24, 2025',
+    columns: ['Class', 'Tier', 'Clear-time gap', 'Notes'],
+    rows: [
+      ["Guardian", "S \u2014 Meta", "-4.9% \u00b7 \u25b2 +1", "Guardian has a really easy gameplay loop to grasp. [E] Aggro Draw to temporarily \"immobilize\" the enemies and obliterate them with [F] Slash Fury. It's simple, but effective."],
+      ["Stormcaller", "S \u2014 Meta", "-5.3% \u00b7 \u25b2 +1", "[E] Supercharge allows this class to decimate crowds of mobs. It also has [F] Storm Surge, which can destroy a whole room of enemies effortlessly and without needing Supercharge."],
+      ["Necromancer", "S \u2014 Meta", "-7.3% \u00b7 \u25bc -2", "Its massive damage on 4x charged [R] Spirit Burst, the AoE & Hexed status from [F] Spirit Cavern make it a powerful mob clearer. [X] Undead Army completely melts bosses."],
+      ["Dragoon", "S- \u2014 Borderline", "-10.9% \u00b7 \u25b2 +1", "Dragoon has a full set of strong, short cooldown abilities. Dragon Mode's movement speed and damage boost lets it breeze through dungeons. It takes a lot of hits, but has solid defense."],
+      ["Shadowblade", "S- \u2014 Borderline", "-11.3% \u00b7 \u25bc -1", "Shadowblade uses [E] Shadow Cloak and [X] Realm of Shadows to guarantee critical hits. Pairing this up with Glass is a powerful combination that lets it clear mobs and bosses quickly."],
+      ["Warlord", "S- \u2014 Borderline", "-13.4% \u00b7 \u25b2 +1", "[F] Chains of War is your shining star. Its large hitbox can nicely deal with mobs and enhance the attack power of strong pet skills like Black Hole, Skeletal Slash, or Penguin Slide."],
+      ["Demon", "A \u2014 Solid", "-15.1% \u00b7 \u25b2 +1", "It has poor mob-killing potential, but [E] Dark Binding + [X] Demon Prince's insane damage boost combined with pets make it an excellent boss killer. [F] Life Steal makes it fairly tanky."],
+      ["Mage of Shadows", "A \u2014 Solid", "-15.4% \u00b7 \u25bc -1", "Its performance revolves around [X] Shadow Form. High cooldowns prevent it from keeping up good DPS for long, but it's still easy to play. Without Energy Charger, this class is much lower."],
+      ["Berserker", "A \u2014 Solid", "-16.7%", "Energy Charger pet skill greatly improves performance of this class as [X] Rage completely melts mobs and bosses alike and makes [F] Fissure extremely powerful."],
+      ["Spirit Archer", "A \u2014 Solid", "-16.9%", "[X] Paracausal Wings and [E] Piercing Arrow are strong mob killers. Broken Heart pet skill greatly increases its DPS against bosses, where Spirit Archer suffers the most."],
+      ["Dual Wielder", "B \u2014 Viable", "-17.4%", "[E] Combat Rhythm and [F] Cross Slash are completely busted boss killers; however, it has pretty poor AoE, forcing you to work on your positioning when fighting mobs."],
+      ["Hunter", "B \u2014 Viable", "-21.0%", "Hunter has a great single-target DPS, but it struggles at dealing with mob crowds efficiently due to the [R] Familiar often getting stuck or stealing Aggro when you don't want it to."],
+      ["Elementalist", "B \u2014 Viable", "-24.4%", "Elementalist is known for having amazing damage over time from Super Frost, Burn and Shock, but the low base damage and high cooldowns make it slow at dungeon clearing."],
+      ["Summoner", "C \u2014 Weak", "-31.9%", "[E] Summons are extremely fragile and you often have to immediately explode them. Despite being an amazing boss killer, it's the single worst mob-clearing class in the game."],
+      ["Mage of Light", "C \u2014 Weak", "-37.5%", "It's almost unkillable with [E] Healing Circle and [F] Barrier, but having only one attacking move makes it pretty slow for clearing dungeons. Its self buff isn't enough to make it viable."],
+      ["Paladin", "C \u2014 Weak", "-44.4%", "Paladin is also unkillable with its several defensive skills. [F] Light Thrust is alright, but the cooldown is too high. Paladin Light is a strong status effect, but it's not enough to be viable."],
+    ],
+    note: 'From the "World//Zero Tier Lists" doc, last updated May 24, 2025, based on solo speedruns in nightmare dungeons on challenge mode. Percentages are clear-time gaps vs the top class; arrows show movement since the May 17, 2025 update. The Sep 2026 class guidance in this wiki is newer — this list is a dated snapshot and predates Leviathan, Starbreaker and Crusader and the Oct 30, 2026 balance changes.',
+  };
+}
+
+function extraAurasTable(): InfoTable {
+  return {
+    title: 'Auras named in the May 2025 CommunityOne guide',
+    columns: ['Aura', 'Note'],
+    rows: [
+      ['Glitch', 'Named in the May 2025 guide; the chest it comes from is not recorded there.'],
+      ['Gold Coins', 'Named in the May 2025 guide; the chest it comes from is not recorded there.'],
+      ['Unstable', 'Named in the May 2025 guide; the chest it comes from is not recorded there.'],
+      ['Yin/Yang', 'Named in the May 2025 guide; the chest it comes from is not recorded there.'],
+    ],
+    note: 'These four auras are named in the May 2025 CommunityOne guide but do not appear in the aura chest tables above.',
+  };
+}
+
+function extraCostumesTable(): InfoTable {
+  return {
+    title: 'Costumes & accessories named in the May 2025 CommunityOne guide',
+    columns: ['Item', 'Note'],
+    rows: [
+      ["Amethyst Armor", 'Named in the May 2025 guide; not in the chest catalogs above.'],
+      ["Amethyst Helmet", 'Named in the May 2025 guide; not in the chest catalogs above.'],
+      ["Female School #1", 'Named in the May 2025 guide; not in the chest catalogs above.'],
+      ["Female School #2", 'Named in the May 2025 guide; not in the chest catalogs above.'],
+      ["Maid #1", 'Named in the May 2025 guide; not in the chest catalogs above.'],
+      ["Maid #2", 'Named in the May 2025 guide; not in the chest catalogs above.'],
+      ["Male School #1", 'Named in the May 2025 guide; not in the chest catalogs above.'],
+      ["Male School #2", 'Named in the May 2025 guide; not in the chest catalogs above.'],
+      ["Mgc #1", 'Named in the May 2025 guide; not in the chest catalogs above.'],
+      ["Mgc #2", 'Named in the May 2025 guide; not in the chest catalogs above.'],
+      ["Pop Star F", 'Named in the May 2025 guide; not in the chest catalogs above.'],
+      ["Pop Star M", 'Named in the May 2025 guide; not in the chest catalogs above.'],
+      ["SWR #1", 'Named in the May 2025 guide; not in the chest catalogs above.'],
+      ["SWR #2", 'Named in the May 2025 guide; not in the chest catalogs above.'],
+      ["Snowboard #1", 'Named in the May 2025 guide; not in the chest catalogs above.'],
+      ["Summoner Robe", 'Named in the May 2025 guide; not in the chest catalogs above.'],
+      ["Trench #1", 'Named in the May 2025 guide; not in the chest catalogs above.'],
+      ["Trench #2", 'Named in the May 2025 guide; not in the chest catalogs above.'],
+      ["Tux #2", 'Named in the May 2025 guide; not in the chest catalogs above.'],
+      ["Warlord Armor", 'Named in the May 2025 guide; not in the chest catalogs above.'],
+    ],
+    note: 'These names come from the May 2025 CommunityOne guide and do not appear in the chest catalogs above.',
+  };
+}
+
 
 function prestigeTable(): InfoTable {
   return {
@@ -238,8 +327,8 @@ export const GAME_INFO: InfoSection[] = [
       { title: 'Berserker', badge: 'Tier 3', badgeColor: '#3b82f6', subtitle: 'Melee Damage · Greataxe · Level 35 (or 400 Robux)', body: 'High-damage whirlwind skills at the cost of defense. Upgrades the Defender branch.' },
       { title: 'Spirit Archer', badge: 'Tier 4', badgeColor: '#a855f7', subtitle: 'Ranged Damage · Bow · Level 90 (or 800 Robux)', body: 'Arrow volleys and spirit crits.' },
       { title: 'Dragoon', badge: 'Tier 4', badgeColor: '#a855f7', subtitle: 'Melee Damage · Spear · Level 110 (or 800 Robux)', body: 'Polearm thrusts, gliding leaps. Upgrades Swordmaster via the Shadowblade branch.' },
-      { title: 'Demon', badge: 'Tier 4', badgeColor: '#a855f7', subtitle: 'Melee Damage · Scythe · Level 135 (or 800 Robux)', body: 'Powerful self-heal and AoE scythe slashes; passive life-steal.' },
-      { title: 'Warlord', badge: 'Tier 5 · Prestige 1', badgeColor: '#f59e0b', subtitle: 'Melee / Tank · Greatsword + Shield · Prestige 1 (or 1,200 Robux)', body: 'Shield and sword combos, buffs to party.' },
+      { title: 'Demon', badge: 'Tier 4', badgeColor: '#a855f7', subtitle: 'Melee Damage · Scythe · Level 135 (or 800 Robux)', body: 'Powerful self-heal and AoE scythe slashes; passive life-steal. Suggested loadout (Jun 2025): Armor 10% Rough Skin / 15% Energized / 100% Glass; Scythe 8% Attack UP / 15% Burn Chance / 40% Ferocious; Boss Pet 10% Boss Bane; Mob Pets 10% Elite Assassin.' },
+      { title: 'Warlord', badge: 'Tier 5 · Prestige 1', badgeColor: '#f59e0b', subtitle: 'Melee / Tank · Greatsword + Shield · Prestige 1 (or 1,200 Robux)', body: 'Shield and sword combos, buffs to party. Suggested loadout (Apr 2025): Armor 10% Rough Skin / 15% Energized / 100% Glass; Greataxe 8% Attack UP / 15% Burn Chance / 40% Ferocious; Boss Pet 10% Boss Bane; Mob Pets 10% Elite Assassin. No specific perks needed on the shield.' },
       { title: 'Summoner', badge: 'Tier 5 · Prestige 2', badgeColor: '#f59e0b', subtitle: 'Summoner / Damage · Staff · Prestige 2 (or 1,200 Robux)', body: 'Summons creatures (wolves, phoenix) to fight. Attacks have a 25% chance per hit to grant a soul; each soul fills 40% of the summon bar.' },
       { title: 'Shadowblade', badge: 'Tier 5 · Prestige 4', badgeColor: '#f59e0b', subtitle: 'Melee Damage · Dual Swords · Prestige 4 (or 1,400 Robux)', body: 'Dual-wield mechanics with lifesteal perks.' },
       { title: 'Mage of Shadows', badge: 'Mastery', badgeColor: '#eab308', subtitle: 'Ranged Crowd-Control · Staff · 350 Infinite Tower floors as Elementalist (or 1,399 Robux)', body: 'Dark elemental orbs with chain-lightning effects, powerful CC ultimate. Buffed Oct 30, 2026.' },
@@ -250,6 +339,7 @@ export const GAME_INFO: InfoSection[] = [
       { title: 'Starbreaker', badge: 'Mastery', badgeColor: '#eab308', subtitle: 'Dual Greatswords · Defeat 7,500 level 100+ enemies using Aggro Draw as Guardian (or 1,399 Robux)', body: 'Released Jan 30, 2026.' },
       { title: 'Crusader', badge: 'Mastery', badgeColor: '#eab308', subtitle: 'Longsword + Shield · Heal other players 5,000 times using Divine Retribution + Ring of Justice as Paladin (or 1,399 Robux)', body: 'Released Oct 24, 2026. The first Mastery class with a shield, and the first pure support class.' },
     ],
+    tables: [classTierTable()],
   },
   {
     id: 'gear',
@@ -341,8 +431,9 @@ export const GAME_INFO: InfoSection[] = [
       'Pets can also carry perks: Boss Bane, Elite Assassin, Mob Slayer, Oblivion, Vampiric, Ferocious, Attack UP, HP UP / Vitality and Elemental Resistance all have pet ranges.',
       'Thanksgiving (Nov 20, 2026): the Turkey Pet, Cooked Turkey Mount and Turkey Wings come from the Thanksgiving mini quests, and the rare Turkey Leg Weapon Skin comes from the limited-time Thanksgiving Pet Adventure. The Reset Quests button lets you redo the Thanksgiving quests for 100 Crystals.',
       'Reindeer Pet — Holiday Blanket merch, returning Dec 4, 2026.',
+      'Pet skill tier list (May 2025) is in the second table below — 49 skills ranked S to F, with a star rating for how easy each skill is to obtain (not in-game rarity).',
     ],
-    tables: [petSkillsTable()],
+    tables: [petSkillsTable(), petSkillTiersTable()],
   },
   {
     id: 'dungeons',
@@ -374,7 +465,7 @@ export const GAME_INFO: InfoSection[] = [
     id: 'mounts',
     title: 'Mounts',
     subtitle: 'Every mount by name — Cash Shop, battlepass, events, quests and guild rewards',
-    intro: `${MOUNTS.length} mounts listed by name, from the Fandom Mounts page and the knowledge file. Search or filter the table below to find one.`,
+    intro: `${MOUNTS.length} mounts listed by name, from the Fandom Mounts page, the knowledge file and the May 2025 CommunityOne guide. Search or filter the table below to find one.`,
     tables: [mountsTable()],
   },
   {
@@ -387,6 +478,7 @@ export const GAME_INFO: InfoSection[] = [
       'Cosmetic chests have very common through ultra rare tiers. Some chests are event-only and return each year; some are one-time.',
       '#AURORA hexcode (Dec 4, 2026): makes cosmetics flow between Green, Blue and Lavender. It can be obtained through all random dyed items until the end of the Christmas Event, and the Daily Cash Shop ran an #AURORA Week with all daily items in #AURORA hex.',
     ],
+    tables: [extraCostumesTable()],
     catalog: 'cosmetics',
   },
   {
@@ -398,6 +490,7 @@ export const GAME_INFO: InfoSection[] = [
       'Aura chests: Easter, Valentines, Summer, Haunted, Spooky, Festive, Jolly, Holiday, Aether, Ruined, Energy, Hacknet and Dragon Flight — each with its own drop-rate table below.',
       'Auras never affect stats. Rarity runs Very Common → Common → Uncommon → Rare → Very Rare → Ultra Rare.',
     ],
+    tables: [extraAurasTable()],
     catalog: 'auras',
   },
   {

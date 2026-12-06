@@ -339,7 +339,7 @@ export default function CatalogBrowser({ kind, seedQuery, seedNonce }: CatalogBr
           {table && (
             <div>
               <p className="text-gray-500 text-xs mb-2">{table.subtitle}</p>
-              <DataTable columns={table.columns} rows={table.rows} />
+              <DataTable columns={table.columns} rows={table.rows} imageCol={table.nameIdx} />
             </div>
           )}
         </div>

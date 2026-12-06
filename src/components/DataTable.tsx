@@ -54,11 +54,13 @@ interface DataTableProps {
   note?: string;
   /** Show a thumbnail next to the first-column value when a verified image exists. */
   showImages?: boolean;
+  /** Which column holds the item name (thumbnails render there). Defaults to 0. */
+  imageCol?: number;
   /** Cap the visible height with a scroll (for long result lists). */
   maxHeight?: string;
 }
 
-export default function DataTable({ columns, rows, title, note, showImages = true, maxHeight }: DataTableProps) {
+export default function DataTable({ columns, rows, title, note, showImages = true, maxHeight, imageCol = 0 }: DataTableProps) {
   const [sort, setSort] = useState<{ col: number; dir: 1 | -1 } | null>(null);
 
   const sorted = useMemo(() => {
@@ -108,7 +110,7 @@ export default function DataTable({ columns, rows, title, note, showImages = tru
               <tr key={ri} className="border-t border-white/5 hover:bg-white/5">
                 {row.map((cell, ci) => (
                   <td key={ci} className="px-3 py-2 text-gray-300 align-middle">
-                    {ci === 0 && showImages && itemImage(cell) ? (
+                    {ci === imageCol && showImages && itemImage(cell) ? (
                       <span className="inline-flex items-center gap-2">
                         <img
                           src={itemImage(cell)}
