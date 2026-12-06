@@ -6,6 +6,7 @@ import {
   Layers, Gift, Plus, Clock, FileSpreadsheet, FlagOff
 } from 'lucide-react';
 import { Analytics } from '@vercel/analytics/react';
+import InfoTab from './components/InfoTab';
 
 // [INSTRUCTION]: Uncomment this line for your GitHub/Vercel build
 // import './styles/quests.css';
@@ -95,7 +96,7 @@ const WORLDS_DATA = [
   },
   { 
     num: 8, color: 'bg-yellow-700',
-    bosses: ['Gargantigator', 'Ancient Emerald Guardian', 'Toa: Tree of the Ruins', 'Ruinous, Poison Dragon'],
+    bosses: ['Gargantigator', 'Ancient Emerald Guardian', 'Toa: Tree of the Ruins', 'Ruinous Poison Dragon'],
     dungeons: [
       { name: '8-1 Rescue in the Ruins', normal: 5, challenge: 6 },
       { name: '8-2 Ruin Rush', normal: 6, challenge: 7 }
@@ -751,6 +752,7 @@ const WorldGrid = ({ currentPlayer, updateCompletion, collapsedWorlds, toggleWor
 export default function App() {
   // --- State ---
   const [view, setView] = useState('landing');
+  const [activeTab, setActiveTab] = useState('tracker');
   const [playerName, setPlayerName] = useState('');
   const [currentPlayer, setCurrentPlayer] = useState(null);
   const [history, setHistory] = useState({});
@@ -1515,7 +1517,34 @@ export default function App() {
       <CustomModal {...modalConfig} />
       
       <div className="max-w-7xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-500">
-        
+
+        {/* Tracker / Info tabs — Info is read-only and never touches saved data */}
+        <div className="flex gap-2 mb-4">
+          <button
+            onClick={() => setActiveTab('tracker')}
+            className={`px-4 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center gap-2 ${
+              activeTab === 'tracker'
+                ? 'bg-yellow-500 text-black'
+                : 'bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10'
+            }`}
+          >
+            <Trophy size={18} /> Tracker
+          </button>
+          <button
+            onClick={() => setActiveTab('info')}
+            className={`px-4 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center gap-2 ${
+              activeTab === 'info'
+                ? 'bg-yellow-500 text-black'
+                : 'bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10'
+            }`}
+          >
+            <BookOpen size={18} /> Game Info
+          </button>
+        </div>
+
+        {activeTab === 'tracker' ? (
+          <>
+
         <HeaderSection 
           currentPlayer={currentPlayer}
           currentSeason={currentSeason}
@@ -1559,6 +1588,11 @@ export default function App() {
           collapsedWorlds={collapsedWorlds} 
           toggleWorld={toggleWorld} 
         />
+
+          </>
+        ) : (
+          <InfoTab />
+        )}
 
       </div>
 
