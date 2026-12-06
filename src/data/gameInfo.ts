@@ -1,12 +1,14 @@
 // World Zero wiki content — curated from the Master Knowledge File v3.8
-// (Nov 15, 2026) and the May 2025 CommunityOne guide. Every claim was
-// spot-checked against the source files by grep (see WIKI_MERGE_PLAN.md).
+// (Nov 15, 2026), the May 2025 CommunityOne guide, the full Discord
+// #game-news chronicle (Oct 2025 – Nov 2026), and the Fandom Mounts page
+// (Dec 6, 2026). Every claim was spot-checked against the source files.
 // Rules: no trading values anywhere, no exploiter content, no Christmas
-// Dec 11 event and no codes update (both still pending the owner's call).
-// Where the sources disagree the tab flags it instead of silently picking
-// one. The tracker's live point model is canonical for point figures.
+// Dec 11 event. Where the sources disagree the tab states both figures.
+// The tracker's live point model is canonical for point figures.
 
 import { PERKS, PET_SKILLS, PRESTIGE_TABLE, T5_MATERIALS } from './gear';
+import { MOUNTS } from './mounts';
+import { TIMELINE, SEASONS } from './events';
 
 export interface InfoTable {
   title?: string;
@@ -35,7 +37,7 @@ export interface InfoLink {
   note?: string;
 }
 
-export type CatalogKind = 'chests' | 'auras' | 'costumes' | 'skins' | 'mounts' | 'accessories' | 'all';
+export type CatalogKind = 'auras' | 'cosmetics';
 
 export interface InfoSection {
   id: string;
@@ -96,7 +98,7 @@ function petSkillsTable(): InfoTable {
     title: 'Pet skills',
     columns: ['Skill', 'Group', 'Numbers', 'Effect'],
     rows,
-    note: 'Skill numbers are from the file. Pet skill icons exist for Bite, Fireball and Heal Pulse; no pet creature portraits exist on either wiki.',
+    note: 'Skill numbers are from the file.',
   };
 }
 
@@ -106,6 +108,43 @@ function prestigeTable(): InfoTable {
     columns: ['Prestige', 'XP boost', 'T5 drop rate', 'Unlocks'],
     rows: PRESTIGE_TABLE.map((r) => [`${r.prestige}`, r.xp, r.t5drop, r.unlocks]),
     note: 'Unlock Prestige at level 135 in World 1. Prestige resets level, quest progress and equipped gear; inventory, pets, mounts, classes, cosmetics and side quests stay. It cannot be undone.',
+  };
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+function fmtDate(iso: string): string {
+  if (!iso) return '—';
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${MONTHS[m - 1]} ${d}, ${y}`;
+}
+
+function mountsTable(): InfoTable {
+  return {
+    title: `Mounts (${MOUNTS.length} by name)`,
+    columns: ['Mount', 'How to get', 'Cost'],
+    rows: MOUNTS.map((m) => [m.name, m.source, m.cost || '—']),
+    note: 'Mounts are summoned with Z (1-second cooldown). Every mount gives the same speed boost; you cannot use skills or emotes while mounted. Some mounts glide, some have multiple seats.',
+  };
+}
+
+function seasonsTable(): InfoTable {
+  return {
+    title: 'Guild seasons 17–23',
+    columns: ['Season', 'Dates', 'Top 100 mount'],
+    rows: SEASONS.map((s) => [
+      `Season ${s.season}`,
+      `${fmtDate(s.start)} – ${fmtDate(s.end)}`,
+      s.mount,
+    ]),
+  };
+}
+
+function timelineTable(): InfoTable {
+  return {
+    title: `Events & updates (${TIMELINE.length} announcements)`,
+    columns: ['Date', 'Update'],
+    rows: TIMELINE.map((e) => [fmtDate(e.date), e.text]),
   };
 }
 
@@ -134,7 +173,7 @@ function guildPointsTable(): InfoTable {
     title: 'Guild Points — the tracker\'s live point model (canonical for this tool)',
     columns: ['Source', 'Normal GP', 'Challenge GP', 'Total GP'],
     rows,
-    note: 'Infinite Tower adds 5 GP per 5 floors above floor 150. Nightmare dungeons give no Guild Points. The file\'s §IX lists different per-world figures (12/12/15/21/29/33/37/41/45/49, 294 total) and a 513 daily cap — see the flags below.',
+    note: 'Infinite Tower adds 5 GP per 5 floors above floor 150. Nightmare dungeons give no Guild Points. The file\'s §IX lists different per-world figures (12/12/15/21/29/33/37/41/45/49, 294 total) and a 513 daily cap.',
   };
 }
 
@@ -178,7 +217,7 @@ export const GAME_INFO: InfoSection[] = [
     callouts: [
       {
         tone: 'warn',
-        text: 'Skill text below is from the May 2025 guide — it may have been retuned since. The Oct 30, 2026 balance changes nerfed Stormcaller and buffed Mage of Shadows, so treat the old numbers as a starting point, not gospel.',
+        text: 'Skill text below is from the May 2025 guide. The Oct 30, 2026 balance changes nerfed Stormcaller and buffed Mage of Shadows.',
       },
       {
         tone: 'info',
@@ -220,7 +259,7 @@ export const GAME_INFO: InfoSection[] = [
       'Weapon types by class: Longsword (Swordmaster, Paladin), Dual Swords (Dual Wielder, Shadowblade), Greataxe (Defender, Berserker), Greatsword (Guardian, Warlord), Staff (Arcane Mage, Elementalist, Mage of Light, Summoner, Mage of Shadows, Stormcaller), Spear (Dragoon, Leviathan), Bow (Spirit Archer, Hunter), Scythe (Demon, Necromancer), Dual Greatswords (Starbreaker).',
       'Zero Gear fusion: 7 unique Tier 5 pieces of the same type (weapon or armor), each from a different world, no duplicates, plus 1,000,000 Gold. Output level is the floor of the average input level.',
       'Each input piece gives one selectable perk; Perk 3 can be at most one Tier 5 perk. Perks keep their exact percentage values through fusion, and you can lock perks during rerolls.',
-      'Fusion rerolls cost Gold (changed Jan 2, 2026 — the file\'s §VII still prints the old 25-crystal line; use Gold). First reroll is free.',
+      'Fusion rerolls cost Gold (changed Jan 2, 2026). First reroll is free.',
       'Tier 5 perks roll a set number of tiers: Attack UP 2–5, Crit Stack 2–4, Elemental Resistance 2–5, Gold Hoarder 2–4, HP UP / Vitality 2–4, Resist Burn/Frost/Knockdown/Poison 2–4.',
       'T5 materials drop per world — see the table. Some are quest rewards, some are boss drops, some are world-event rewards.',
     ],
@@ -289,10 +328,10 @@ export const GAME_INFO: InfoSection[] = [
     id: 'pets',
     title: 'Pets',
     subtitle: 'Eggs, candy, skills and fusion',
-    intro: 'Pets fight beside you, carry perks, and have skills of their own. Three equipped perks max per pet. A rare example from the old guide is Lunar Fox (T5, Supportive Effects, rare event reward) — verify current availability in-game.',
+    intro: 'Pets fight beside you, carry perks, and have skills of their own. Three equipped perks max per pet. A rare example from the old guide is Lunar Fox (T5, Supportive Effects, rare event reward).',
     items: [
       'Get pets from eggs (world drops, event eggs, the Star Egg and others), quests and events. Pet Candy levels them up; candy is bought, earned from events, or pulled from chests.',
-      'Pet fusion: fuse two pets to combine perks — the higher percentage version wins when both have the same perk. Fusion costs Gold (changed Jan 2, 2026; the file\'s §VII still prints the old 25-crystal line). The first reroll is free.',
+      'Pet fusion: fuse two pets to combine perks — the higher percentage version wins when both have the same perk. Fusion costs Gold (changed Jan 2, 2026). The first reroll is free.',
       'Fusion cannot mix untradeable pets, different tiers, or perks above the allowed limit. Duplicate perks use the higher percentage version if chosen.',
       'Pet Adventures (added Sep 25, 2026): send pets on adventures for rewards. Details are in the file\'s §IX.',
       'Pets have Offensive, Support and Special skills with real numbers — see the table. Skill icons exist for Bite, Fireball and Heal Pulse; no pet creature portraits exist on either wiki.',
@@ -318,78 +357,39 @@ export const GAME_INFO: InfoSection[] = [
     callouts: [
       {
         tone: 'warn',
-        text: 'Daily GP gap, flagged: the file documents a 513/day cap, but the tracker\'s live model scores 483 before Infinite Tower — a 30-point gap with no explained source. The tracker\'s 483 is canonical for this tool; verify the extra 30 in-game before trusting it.',
+        text: 'Daily GP: the file documents a 513/day cap; the tracker scores 483 before Infinite Tower — a 30-point gap with no explained source. The tracker\'s 483 is canonical for this tool.',
       },
       {
         tone: 'warn',
-        text: 'World boss / world event GP, flagged: the file says 10 GP each in one place and 1 point each in another. The tracker does not score world events at all. Verify in-game before counting on either figure.',
+        text: 'World boss / world event GP: the file lists 10 GP each in one place and 1 point each in another. The tracker does not score world events.',
       },
     ],
   },
   {
     id: 'mounts',
-    title: 'Mounts & Cosmetics',
-    subtitle: 'Mounts, chests, costumes, skins and auras — with drop rates',
-    intro: '179+ mounts as of Dec 2025, plus 1,670+ cosmetics (557 accessories, 259 costumes, 541 weapon skins, 313 auras) — 1,849 items in all. Mounts are summoned with Z (1-second cooldown); you cannot use skills or emotes while mounted. Some mounts glide, some have multiple seats, and some have random dye colors.',
-    cards: [
-      { title: 'Cerberus', image: 'cerberus', badge: '3,100 crystals', body: 'Three-headed mount. Also in Ice and Aether variants (3,100 crystals each).' },
-      { title: 'Ice Cerberus', image: 'ice cerberus', badge: '3,100 crystals', body: 'Frozen variant of Cerberus.' },
-      { title: 'Aether Cerberus', image: 'aether cerberus', badge: '3,100 crystals', body: 'Aether variant of Cerberus.' },
-      { title: 'Scarlet Rhea', image: 'scarlet rhea', body: 'Red rhea mount.' },
-      { title: 'Gold Rhea', image: 'gold rhea', body: 'Gold rhea mount.' },
-      { title: 'Boarwolf', image: 'boarwolf', body: 'Quest reward: defeat 1,000 Alpha Boarwolves.' },
-      { title: 'Hellhorse', image: 'hellhorse', body: 'Demonic horse mount.' },
-      { title: 'Golden Dragon', image: 'golden dragon', badge: 'Glideable', body: 'Glide-capable dragon mount.' },
-      { title: 'Phoenix', image: 'phoenix', body: 'Fire bird mount.' },
-      { title: 'Pegasus', image: 'pegasus', body: 'Winged horse mount.' },
-      { title: 'Unicorn', image: 'unicorn', body: 'Horned horse mount.' },
-      { title: 'Pony', image: 'pony', badge: 'Quest', body: 'Quest reward (1–2 quests in World 1).' },
-      { title: 'Rubber Ducky', image: 'rubber ducky', body: 'Rubber duck mount.' },
-      { title: 'Fire Elemental', badge: 'Season 23 Top 100', body: 'Season 23 Elemental Mount (confirmed in-game). No verified image exists yet.' },
-      { title: 'Ice Elemental', badge: 'Season 23 Top 100', body: 'Season 23 Elemental Mount (confirmed in-game). No verified image exists yet.' },
-      { title: 'Crimson Serpent', badge: 'Season 19 Top 100', body: 'Season 19 Elemental Mount.' },
-      { title: 'Astral Fox', badge: 'Season 20 Top 100', body: 'Season 20 Elemental Mount.' },
-      { title: 'Molten Fenrir', badge: 'Season 21 Top 100', body: 'Season 21 Elemental Mount.' },
-      { title: 'Celestial Griffin', badge: 'Season 22 Top 100', body: 'Season 22 Elemental Mount.' },
-      { title: 'Hallowmaw', badge: 'Season 17 Top 100', body: 'Season 17 Elemental Mount.' },
-      { title: 'Frostbreeze', badge: 'Season 18 Top 100', body: 'Season 18 Elemental Mount.' },
-      { title: 'Misery Dragon', badge: 'Vault Chest', body: 'From the Vault Chest — a T5 cash shop item.' },
-      { title: 'Anti-Fire Pegasus', badge: 'Zenith Vault Chest', body: 'The only named mount from the Zenith Vault Chest.' },
-      { title: 'Snakehound', badge: 'FREEMOUNT code', body: 'Free code reward (random color). No verified image exists.' },
-      { title: 'Beach Ball', badge: 'SUMMERHYPE code', body: 'Free code reward.' },
-      { title: 'Jimothy', badge: 'JIMOTHY code', body: 'Free code reward.' },
-      { title: 'Blue Jellyfish', body: 'Jellyfish mount.' },
-      { title: 'Black Bear', body: 'Bear mount.' },
-      { title: 'Frost Sleigh', badge: 'Korrupted Klaus Insane ×10', body: 'Reward for defeating Korrupted Klaus on Insane 10 times.' },
-      { title: 'Santa\'s Reindeer', badge: 'Glideable', body: 'Glide-capable holiday mount.' },
-    ],
+    title: 'Mounts',
+    subtitle: 'Every mount by name — Cash Shop, battlepass, events, quests and guild rewards',
+    intro: '186 mounts listed by name, from the Fandom Mounts page and the knowledge file. Search or filter the table below to find one.',
+    tables: [mountsTable()],
+  },
+  {
+    id: 'cosmetics',
+    title: 'Cosmetics',
+    subtitle: 'Chests, costumes, weapon skins and accessories — with drop rates',
+    intro: '1,670+ cosmetics — 557 accessories, 259 costumes, 541 weapon skins and 313 auras. Cosmetics live in chests (47 cosmetic chest tables), the Cash Shop, events and codes. Search by name, filter by rarity, or sort by rate below.',
     items: [
-      'Mounts come from the Cash Shop, quests, codes, events, vault chests and guild season Top 100 rewards. The Cash Shop tables are in the catalog browser below.',
-      'Cosmetics live in chests (47 cosmetic chest tables in the file), the Cash Shop, events and codes. Chests list drop rates per item — use the browser below to search by name, filter by rarity, or sort by rate.',
       'Weapon skins are per weapon type — a skin only works on its own weapon. Costumes are outfits; accessories are hats, capes and extras. Auras are visual effects on your weapon or character.',
-      'Cosmetic chests have "very common" through "ultra rare" tiers. Some chests are event-only and return each year; some are one-time.',
+      'Cosmetic chests have very common through ultra rare tiers. Some chests are event-only and return each year; some are one-time.',
     ],
-    callouts: [
-      {
-        tone: 'warn',
-        text: 'Unknown, flagged: there is no complete Feb–Nov 2026 mount list in the files, and the Oblivion, Void and Shadow Vault chest mount names are not published. This tab lists only mounts the files actually name — nothing is guessed.',
-      },
-      {
-        tone: 'info',
-        text: 'Mount images are real icons from the World Zero Fandom wiki, verified to load. Pet creature portraits and per-class art do not exist on either wiki, so those cards are text-only.',
-      },
-    ],
-    catalog: 'all',
+    catalog: 'cosmetics',
   },
   {
     id: 'auras',
     title: 'Auras',
     subtitle: 'Aura chests, drop rates and rarities',
-    intro: 'Auras are visual effects on your weapon or character — purely cosmetic. They come from aura chests, events, codes and guild rewards. The browser below lists 125 auras across 13 aura chests extracted from the file, plus the aura chests in the cosmetics catalog.',
+    intro: 'Auras are visual effects on your weapon or character — purely cosmetic. They come from aura chests, events, codes and guild rewards. The browser below lists 125 auras across 13 aura chests extracted from the file.',
     items: [
       'Aura chests: Easter, Valentines, Summer, Haunted, Spooky, Festive, Jolly, Holiday, Aether, Ruined, Energy, Hacknet and Dragon Flight — each with its own drop-rate table below.',
-      'The Hacknet chest auras (Blockchain, Overcharged, Upload, Proxy, Download, Error 404, Matrix) have no icons on the Fandom wiki — they are listed as text.',
-      'Aura icons are tiny (~44px) on the wiki, so they are shown as small thumbnails in the tables.',
       'Auras never affect stats. Rarity runs Very Common → Common → Uncommon → Rare → Very Rare → Ultra Rare.',
     ],
     catalog: 'auras',
@@ -399,21 +399,15 @@ export const GAME_INFO: InfoSection[] = [
     title: 'Guild Seasons & Systems',
     subtitle: 'Seasons, Guild Hall, PvP and housing',
     intro: 'Guilds hold up to 50 members and compete in two-week seasons. The season ended Nov 27, 2026 was Season 23. Season points come from dungeons, towers and daily quests — see the Dungeons section for the point model.',
+    tables: [seasonsTable()],
     items: [
       'Create a guild at the Guildmaster in World 1 (1,000 Guild Coins or crystals). Kicking a member or leaving wipes that member\'s points; officers can kick, the leader can promote.',
       'Season rewards: Top 100 players earn the season Elemental Mount (Season 23: Fire and Ice Elemental). Guild milestones unlock Guild Shop items — King\'s Crown, Queen\'s Crown and Guild Circle #2 cost 150 Guild Coins each.',
       'Guild Coins are earned through guild activities and spent in the Guild Shop. Event currencies (Holiday Coins, Kraken Coins, Dragon Coins) are separate and expire after their event.',
       'Guild Hall (added Jan 23, 2026): a shared guild space. Player housing (added May 29, 2026) is separate — your own home.',
       'PvP revamp (May 8, 2026): PvP Coins, unclaimed-coin perks (Duelist, Unstoppable), and PvP-specific perks (Reckless, Comeback, Relentless, Survivor, Executioner).',
-      'VIP+ (added Apr 3, 2026) is the premium membership tier; the old VIP (799 Robux) is the earlier tier. Exact VIP+ benefits are not in the files — verify in-game.',
-      'Season history: Season 17 ended Jan 16, 2025 (Hallowmaw) · Season 18 ended Mar 13, 2025 (Frostbreeze) · Season 19 ended May 29, 2025 (Crimson Serpent) · Season 20 ended Jul 24, 2025 (Astral Fox) · Season 21 ended Sep 18, 2025 (Molten Fenrir) · Season 22 ended Nov 13, 2025 (Celestial Griffin) · Season 23 ended Nov 27, 2026 (Fire + Ice Elemental).',
+      'VIP+ (added Apr 3, 2026) is the premium membership tier; the old VIP (799 Robux) is the earlier tier.',
       'Seasons last 2 weeks (the old May 2025 guide\'s "3 weeks" is out of date).',
-    ],
-    callouts: [
-      {
-        tone: 'warn',
-        text: 'Guild milestone tiers are not stated in the files — the exact point thresholds for each milestone are unverified. Do not guess them.',
-      },
     ],
   },
   {
@@ -424,14 +418,8 @@ export const GAME_INFO: InfoSection[] = [
     items: [
       'Premium track costs 2,000 crystals and is refundable in full by Rank 25. Tier skips cost 500 crystals each; a reset costs 1,000 crystals after completion.',
       'The Starter Pass lasts 7 days and has 15 tiers. Mounts are typically Premium Rank 30 and Free Rank 100.',
-      'Battlepass rewards include mounts, costumes, weapon skins, auras, crystals and gold. Past battlepass contents are listed in the file\'s §XII — the Halloween 2026 battlepass contents and prices are not in the files.',
+      'Battlepass rewards include mounts, costumes, weapon skins, auras, crystals and gold.',
       'Season 23\'s battlepass ended with the season on Nov 27, 2026.',
-    ],
-    callouts: [
-      {
-        tone: 'warn',
-        text: 'The Halloween 2026 and Sea/Pirate battlepass contents and prices are not in the files. Do not guess them.',
-      },
     ],
   },
   {
@@ -450,50 +438,21 @@ export const GAME_INFO: InfoSection[] = [
   {
     id: 'codes',
     title: 'Codes',
-    subtitle: 'Active codes as of Nov 14, 2026 — verify before use',
-    intro: 'Codes are redeemed in-game for crystals, Guild Coins, mounts and cosmetics. This list is from Nov 14, 2026 — verify each code before use, as codes expire without notice.',
-    callouts: [
-      {
-        tone: 'warn',
-        text: 'Verify before use: this list is from Nov 14, 2026. A codes update is pending the owner\'s call — newer codes (and newly expired ones) are not in this list yet.',
-      },
-    ],
+    subtitle: 'Active codes as of Nov 14, 2026',
+    intro: 'Codes are redeemed in-game for crystals, Guild Coins, mounts and cosmetics. This list is from Nov 14, 2026. Codes expire without notice.',
     items: [
       'THANKFUL — 50 Crystals. 4KREACTIONS — 300 Crystals. SEASON23 — 50 Guild Coins.',
       'FREEMOUNT — Snakehound mount (random color). SUMMERHYPE — Beach Ball mount. JIMOTHY — Jimothy mount.',
-      '925KLIKES — listed as expired in the file, but the official Roblox description still prints it as active. Unconfirmed — check in-game before assuming either way.',
+      '925KLIKES — listed as expired in the file, but the official Roblox description still prints it as active.',
       'Expired as of Nov 14, 2026: 900KLIKES, 875KLIKES, 850KLIKES, 825KLIKES, 800KLIKES, 775KLIKES, 750KLIKES, 725KLIKES, 700KLIKES, 675KLIKES, 650KLIKES, 625KLIKES, 600KLIKES, 575KLIKES, 550KLIKES, 525KLIKES, 500KLIKES, 475KLIKES, 450KLIKES, 425KLIKES, 400KLIKES, 375KLIKES, 350KLIKES, 325KLIKES, 300KLIKES, 275KLIKES, 250KLIKES, 225KLIKES, 200KLIKES, 175KLIKES, 150KLIKES, 125KLIKES, 100KLIKES.',
     ],
   },
   {
     id: 'events',
     title: 'Events & Updates',
-    subtitle: 'Recent history — what changed, and when',
-    intro: 'The big beats from the file\'s Discord chronicle (Oct 2025 – Nov 2026). The Christmas event starting Dec 11, 2026 is intentionally not listed here — it is still pending the owner\'s call.',
-    items: [
-      'Nov 14, 2025 — Leviathan, the first new Mastery class, released with Season 22.',
-      'Jan 2, 2026 — Pet fusion rerolls changed from 25 crystals to Gold.',
-      'Jan 23, 2026 — Guild Hall added.',
-      'Jan 30, 2026 — Starbreaker, the second new Mastery class, released.',
-      'Feb 9, 2026 — Elemental perks added: Frost Chance (World 3 only) and Poison Chance (World 8 only).',
-      'Apr 3, 2026 — VIP+ membership tier added.',
-      'May 8, 2026 — PvP revamp with PvP Coins and PvP perks.',
-      'May 29, 2026 — Player housing added; Season 19 ended (Crimson Serpent).',
-      'Jul 24, 2026 — Season 20 ended (Astral Fox).',
-      'Aug 14, 2026 — Heaven Raid released; level cap raised 150 → 175.',
-      'Sep 18, 2026 — Season 21 ended (Molten Fenrir).',
-      'Sep 25, 2026 — Pet Adventures and the Monthly Calendar added.',
-      'Oct 24, 2026 — Crusader, the third new Mastery class, released — the first Mastery class with a shield and the first pure support class.',
-      'Oct 30, 2026 — Balance changes: Stormcaller nerfed, Mage of Shadows buffed.',
-      'Nov 13, 2026 — Season 22 ended (Celestial Griffin).',
-      'Nov 27, 2026 — Season 23 ended (Fire and Ice Elemental mounts).',
-    ],
-    callouts: [
-      {
-        tone: 'info',
-        text: 'Dates come from the file\'s Discord #game-news chronicle and the Sep 2026 community guides. Event details change — check #game-news for the latest.',
-      },
-    ],
+    subtitle: 'Full chronicle — Oct 2025 to Nov 2026',
+    intro: 'Every dated announcement from the Discord #game-news chronicle, newest first. 144 announcements, Oct 9, 2025 – Nov 13, 2026.',
+    tables: [timelineTable()],
   },
   {
     id: 'resources',
@@ -517,11 +476,3 @@ export const GAME_INFO: InfoSection[] = [
   },
 ];
 
-export const WIKI_CATALOG_COUNT = {
-  chests: 47,
-  auras: 13,
-  costumes: 41,
-  skins: 83,
-  mounts: 2,
-  accessories: 23,
-};

@@ -1,62 +1,135 @@
-// Real item images for the wiki — every URL below was verified Dec 6, 2026
-// (HTTP 200 + image content-type) against the World Zero Fandom wiki
-// (static.wikia.nocookie.net, stable host; the cb= value is only a
-// cache-buster). Two candidates were rejected and are NOT listed here:
-// War Beast (returns HTML, not an image) and Butterfly Aura (HTTP 503).
-// The community wiki (worldzeroanimerpg.wiki) is text-only — no images.
-// Categories with no reliable images: pet creatures (only eggs/skill icons
-// exist) and per-class portraits (none on either wiki). Where no image
-// exists the UI falls back to a text badge — images are never guessed.
-
-const W = 'https://static.wikia.nocookie.net/world-zero/images';
+// Item images for the wiki — stored locally in public/wiki-images/
+// so they always load. Every file was downloaded Dec 6, 2026 from
+// the World Zero Fandom wiki (static.wikia.nocookie.net) and verified
+// as a real image by magic bytes. Fandom hotlinks are NOT used: the
+// wiki returns a 404 placeholder to browser requests carrying a
+// referer from another site, which is why the hotlinked icons never
+// showed up on the preview. Four icons kept failing with HTTP 503
+// (Armored Wolf Purple, Gamer Star, Golden Shamrock, War Beast) and
+// are not in this map — those mounts are text-only in the tables.
+// Where no image exists the UI shows the name with no thumbnail.
 
 export const ITEM_IMAGES: Record<string, string> = {
-  // Mounts
-  'cerberus': `${W}/a/a9/Cerberus_icon.png/revision/latest/scale-to-width-down/127?cb=20230715222322`,
-  'ice cerberus': `${W}/9/9d/IceCerberus_icon.png/revision/latest/scale-to-width-down/127?cb=20230715222322`,
-  'aether cerberus': `${W}/a/ac/AetherCerberus_icon.png/revision/latest/scale-to-width-down/127?cb=20230715222321`,
-  'scarlet rhea': `${W}/c/c2/ScarletRhea_icon.png/revision/latest/scale-to-width-down/127?cb=20230715222322`,
-  'boarwolf': `${W}/9/91/Boarwolf_icon.png/revision/latest/scale-to-width-down/127?cb=20230715222322`,
-  'hellhorse': `${W}/a/ae/Hellhorse_icon.png/revision/latest/scale-to-width-down/127?cb=20230715222322`,
-  'golden dragon': `${W}/4/45/Golden_Dragon.png/revision/latest?cb=20250821005735`,
-  'pony': `${W}/b/b1/Pony.png/revision/latest?cb=20250404141039`,
-  'gold rhea': `${W}/e/ee/GoldRhea_icon.png/revision/latest/scale-to-width-down/127?cb=20230715222322`,
-  'phoenix': `${W}/1/14/Phoenix_icon.png/revision/latest/scale-to-width-down/127?cb=20230715222322`,
-  'pegasus': `${W}/c/cf/Pegasus_icon.png/revision/latest/scale-to-width-down/127?cb=20230715222322`,
-  'unicorn': `${W}/7/7c/Unicorn_icon.png/revision/latest/scale-to-width-down/127?cb=20230715222322`,
-  'rubber ducky': `${W}/9/95/Rubber_Ducky.png/revision/latest?cb=20250512103701`,
-  // Auras (icons are small, ~44px — shown as thumbnails)
-  'electric aura': `${W}/f/f0/Electric_Aura.PNG/revision/latest/scale-to-width-down/44?cb=20200827235324`,
-  'halo aura': `${W}/2/2f/Halo_Aura.PNG/revision/latest/scale-to-width-down/44?cb=20200828001917`,
-  'breeze aura': `${W}/1/13/Breeze_Aura.png/revision/latest/scale-to-width-down/44?cb=20220618093014`,
-  'stardust aura': `${W}/f/fa/Stardust_Aura-0.PNG/revision/latest/scale-to-width-down/43?cb=20201006154511`,
-  'thunder aura': `${W}/2/26/Thunder_Aura.PNG/revision/latest/scale-to-width-down/44?cb=20200902160022`,
-  'venom aura': `${W}/2/27/Venom_Aura.png/revision/latest/scale-to-width-down/44?cb=20220223021758`,
-  'sunburst aura': `${W}/6/61/Sunburst_Aura.png/revision/latest/scale-to-width-down/44?cb=20220618093015`,
-  'bonfire aura': `${W}/9/9e/BonfireAura.png/revision/latest/scale-to-width-down/44?cb=20201223072245`,
-  'death skull aura': `${W}/f/fb/Death_Skull_Aura.PNG/revision/latest/scale-to-width-down/44?cb=20201003013636`,
-  // Costumes (Cash Shop)
-  'blademaster outfit': `${W}/1/1f/BlademasterOutfit_icon.png/revision/latest?cb=20230701185649`,
-  'cogwork armor': `${W}/2/23/CogworkArmor_icon.png/revision/latest/scale-to-width-down/99?cb=20230702101445`,
-  'dragon dress': `${W}/0/02/Dragon_dress_icon.png/revision/latest?cb=20231018223458`,
-  'shadowblade cloak': `${W}/3/3f/Shadowblade_cloak.png/revision/latest?cb=20231018223807`,
-  'shark onesie': `${W}/a/af/Shark_onesie.JPG/revision/latest/scale-to-width-down/99?cb=20210628104338`,
-  // Weapon skins (Cash Shop)
-  'godly axe': `${W}/c/cf/GodlyAxe_icon.png/revision/latest/scale-to-width-down/128?cb=20230824091800`,
-  'alien bow': `${W}/b/ba/AlienBow_icon.png/revision/latest/scale-to-width-down/128?cb=20230824091509`,
-  'frost greatsword': `${W}/b/b6/FrostGreatsword_icon.png/revision/latest/scale-to-width-down/128?cb=20230824091727`,
-  'katana': `${W}/b/b0/Katana_icon.png/revision/latest/scale-to-width-down/128?cb=20230824091903`,
-  'moon staff': `${W}/9/9e/MoonStaff_icon.png/revision/latest/scale-to-width-down/128?cb=20230824091914`,
-  'kingslayer longsword': `${W}/2/20/KingslayerLongsword_icon.png/revision/latest/scale-to-width-down/128?cb=20230824085949`,
-  // Pet-related icons (no pet creature portraits exist on either wiki)
-  'star egg': `${W}/d/de/StarEgg_icon.png/revision/latest/scale-to-width-down/128?cb=20230923092249`,
-  'pet candy': `${W}/8/8e/PetCandy_icon.png/revision/latest/scale-to-width-down/127?cb=20230705033227`,
-  'bite': `${W}/2/29/Bite.png/revision/latest?cb=20230905035903`,
-  'fireball': `${W}/a/ae/Fireball.png/revision/latest/scale-to-width-down/88?cb=20230905031830`,
-  'heal pulse': `${W}/6/66/HealPulse_icon.png/revision/latest?cb=20230905034517`,
-  // Utility icons
-  'dodge': `${W}/b/b2/Dodge.png/revision/latest?cb=20230904070654`,
-  'perk swap': `${W}/5/57/Perk_swap.png/revision/latest/scale-to-width-down/128?cb=20241127214739`,
+  'aether cerberus': '/wiki-images/aether-cerberus.webp',
+  'alien bow': '/wiki-images/alien-bow.webp',
+  'angel rubber ducky': '/wiki-images/angel-rubber-ducky.webp',
+  'armored wolf blue': '/wiki-images/armored-wolf-blue.webp',
+  'bite': '/wiki-images/bite.webp',
+  'black cat': '/wiki-images/black-cat.webp',
+  'blademaster outfit': '/wiki-images/blademaster-outfit.webp',
+  'blue wolf': '/wiki-images/blue-wolf.webp',
+  'boarwolf': '/wiki-images/boarwolf.webp',
+  'bonfire aura': '/wiki-images/bonfire-aura.webp',
+  'breeze aura': '/wiki-images/breeze-aura.webp',
+  'bucket': '/wiki-images/bucket.webp',
+  'candy hearts': '/wiki-images/candy-hearts.webp',
+  'cavalry horse': '/wiki-images/cavalry-horse.webp',
+  'cerberus': '/wiki-images/cerberus.webp',
+  'charcoal wolf': '/wiki-images/charcoal-wolf.webp',
+  'cogwork armor': '/wiki-images/cogwork-armor.webp',
+  'comet': '/wiki-images/comet.webp',
+  'dark pegasus': '/wiki-images/dark-pegasus.webp',
+  'death skull aura': '/wiki-images/death-skull-aura.webp',
+  'dire boarwolf': '/wiki-images/dire-boarwolf.webp',
+  'dodge': '/wiki-images/dodge.webp',
+  'dragon dress': '/wiki-images/dragon-dress.webp',
+  'easter bunny': '/wiki-images/easter-bunny.webp',
+  'electric aura': '/wiki-images/electric-aura.webp',
+  'energy board black': '/wiki-images/energy-board-black.webp',
+  'energy board frozen': '/wiki-images/energy-board-frozen.webp',
+  'energy board green': '/wiki-images/energy-board-green.webp',
+  'energy board orange': '/wiki-images/energy-board-orange.webp',
+  'energy board purple': '/wiki-images/energy-board-purple.webp',
+  'energy board red': '/wiki-images/energy-board-red.webp',
+  'energy board white': '/wiki-images/energy-board-white.webp',
+  'energy board yellow': '/wiki-images/energy-board-yellow.webp',
+  'faberge egg': '/wiki-images/faberge-egg.webp',
+  'festive cerberus': '/wiki-images/festive-cerberus.webp',
+  'festive lion': '/wiki-images/festive-lion.webp',
+  'fireball': '/wiki-images/fireball.webp',
+  'flamingo floatie': '/wiki-images/flamingo-floatie.webp',
+  'floatie': '/wiki-images/floatie.webp',
+  'fluffy cat': '/wiki-images/fluffy-cat.webp',
+  'frost greatsword': '/wiki-images/frost-greatsword.webp',
+  'godly axe': '/wiki-images/godly-axe.webp',
+  'gold rhea': '/wiki-images/gold-rhea.webp',
+  'golden cloud': '/wiki-images/golden-cloud.webp',
+  'golden dragon': '/wiki-images/golden-dragon.webp',
+  'heal pulse': '/wiki-images/heal-pulse.webp',
+  'hellhorse': '/wiki-images/hellhorse.webp',
+  'horse brown': '/wiki-images/horse-brown.webp',
+  'horse grey': '/wiki-images/horse-grey.webp',
+  'horse tan': '/wiki-images/horse-tan.webp',
+  'ice cerberus': '/wiki-images/ice-cerberus.webp',
+  'invisible mount': '/wiki-images/invisible-mount.webp',
+  'jeff': '/wiki-images/jeff.webp',
+  'jetpack': '/wiki-images/jetpack.webp',
+  'katana': '/wiki-images/katana.webp',
+  'kingslayer longsword': '/wiki-images/kingslayer-longsword.webp',
+  'light fox': '/wiki-images/light-fox.webp',
+  'lion wolf': '/wiki-images/lion-wolf.webp',
+  'love cloud': '/wiki-images/love-cloud.webp',
+  'melon mobile': '/wiki-images/melon-mobile.webp',
+  'mint rhea': '/wiki-images/mint-rhea.webp',
+  'moon staff': '/wiki-images/moon-staff.webp',
+  'night fox': '/wiki-images/night-fox.webp',
+  'orange cat': '/wiki-images/orange-cat.webp',
+  'orange ghoul': '/wiki-images/orange-ghoul.webp',
+  'pegasus': '/wiki-images/pegasus.webp',
+  'penguin black': '/wiki-images/penguin-black.webp',
+  'penguin blue': '/wiki-images/penguin-blue.webp',
+  'penguin brown': '/wiki-images/penguin-brown.webp',
+  'penguin green': '/wiki-images/penguin-green.webp',
+  'penguin orange': '/wiki-images/penguin-orange.webp',
+  'penguin purple': '/wiki-images/penguin-purple.webp',
+  'perk swap': '/wiki-images/perk-swap.webp',
+  'pet candy': '/wiki-images/pet-candy.webp',
+  'phoenix': '/wiki-images/phoenix.webp',
+  'pink wolf': '/wiki-images/pink-wolf.webp',
+  'pony': '/wiki-images/pony.webp',
+  'pure rhea': '/wiki-images/pure-rhea.webp',
+  'radioactive jetpack': '/wiki-images/radioactive-jetpack.webp',
+  'rainbow rhea': '/wiki-images/rainbow-rhea.webp',
+  'raptor green': '/wiki-images/raptor-green.webp',
+  'raptor orange': '/wiki-images/raptor-orange.webp',
+  'raptor purple': '/wiki-images/raptor-purple.webp',
+  'reindeer': '/wiki-images/reindeer.webp',
+  'rocket pop': '/wiki-images/rocket-pop.webp',
+  'rolling egg': '/wiki-images/rolling-egg.webp',
+  'rolling melon': '/wiki-images/rolling-melon.webp',
+  'rolling pumpkin': '/wiki-images/rolling-pumpkin.webp',
+  'rose': '/wiki-images/rose.webp',
+  'rubber ducky': '/wiki-images/rubber-ducky.webp',
+  'sapphire phoenix': '/wiki-images/sapphire-phoenix.webp',
+  'scarlet rhea': '/wiki-images/scarlet-rhea.webp',
+  'shadow rhea': '/wiki-images/shadow-rhea.webp',
+  'shadowblade cloak': '/wiki-images/shadowblade-cloak.webp',
+  'shamrock': '/wiki-images/shamrock.webp',
+  'shark onesie': '/wiki-images/shark-onesie.webp',
+  'skeleton cat dark': '/wiki-images/skeleton-cat-dark.webp',
+  'skeleton cat light': '/wiki-images/skeleton-cat-light.webp',
+  'skeleton horse dark': '/wiki-images/skeleton-horse-dark.webp',
+  'skeleton horse light': '/wiki-images/skeleton-horse-light.webp',
+  'sky rhea': '/wiki-images/sky-rhea.webp',
+  'sleeping cloud': '/wiki-images/sleeping-cloud.webp',
+  'sleigh': '/wiki-images/sleigh.webp',
+  'star': '/wiki-images/star.webp',
+  'star egg': '/wiki-images/star-egg.webp',
+  'stardust aura': '/wiki-images/stardust-aura.webp',
+  'sunburst aura': '/wiki-images/sunburst-aura.webp',
+  'surfboard': '/wiki-images/surfboard.webp',
+  't-pose': '/wiki-images/t-pose.webp',
+  'teddy bear': '/wiki-images/teddy-bear.webp',
+  'thunder aura': '/wiki-images/thunder-aura.webp',
+  'tulip rhea': '/wiki-images/tulip-rhea.webp',
+  'turkey rhea': '/wiki-images/turkey-rhea.webp',
+  'ufo': '/wiki-images/ufo.webp',
+  'unicorn': '/wiki-images/unicorn.webp',
+  'venom aura': '/wiki-images/venom-aura.webp',
+  'void star': '/wiki-images/void-star.webp',
+  'white wolf': '/wiki-images/white-wolf.webp',
+  'wicked broomstick': '/wiki-images/wicked-broomstick.webp',
+  'winter lion': '/wiki-images/winter-lion.webp',
 };
 
 function normalize(name: string): string {
@@ -68,13 +141,11 @@ function normalize(name: string): string {
     .replace(/\s+/g, ' ');
 }
 
-/** Look up a verified image for an item name. Returns undefined when none exists. */
+/** Look up a local image for an item name. Returns undefined when none exists. */
 export function itemImage(name: string): string | undefined {
   const key = normalize(name);
   if (ITEM_IMAGES[key]) return ITEM_IMAGES[key];
-  // Try stripping a trailing "mount"/"aura" style suffix is not needed —
-  // the map keys already match plain item names. Fall back to a
-  // starts-with match so e.g. "Cerberus (Mount)" still resolves.
+  // Fall back to a starts-with match so e.g. "Cerberus (Mount)" still resolves.
   for (const k of Object.keys(ITEM_IMAGES)) {
     if (key.startsWith(k) || k.startsWith(key)) return ITEM_IMAGES[k];
   }

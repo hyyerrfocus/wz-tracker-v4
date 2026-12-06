@@ -278,7 +278,7 @@ const CustomModal = ({ isOpen, type, title, message, onConfirm, onCancel }) => {
   );
 };
 
-const LandingPage = ({ onEnter, playerName, setPlayerName }) => {
+const LandingPage = ({ onEnter, playerName, setPlayerName, onOpenWiki }) => {
   return (
     <div className="min-h-screen bg-black flex flex-col items-center justify-center p-6 font-sans relative overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
@@ -293,10 +293,10 @@ const LandingPage = ({ onEnter, playerName, setPlayerName }) => {
             <Trophy className="text-yellow-400" size={48} />
           </div>
           <h1 className="text-5xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-orange-400 to-red-500 tracking-tight">
-            THE HYYERR GUILD
+            WORLD ZERO
           </h1>
           <p className="text-xl text-gray-400 font-light tracking-wide max-w-2xl mx-auto">
-            Official Point Tracker & Resource Hub
+            Guild Point Tracker & Game Wiki
           </p>
         </div>
 
@@ -327,7 +327,7 @@ const LandingPage = ({ onEnter, playerName, setPlayerName }) => {
 
               <div className="flex items-center gap-2 text-sm text-gray-500 bg-black/20 p-3 rounded-lg border border-white/5">
                 <HelpCircle size={16} className="text-blue-400" />
-                <span>Need help? Contact <span className="text-white font-semibold">HyyerrFocus</span> on Discord.</span>
+                <span>Need help? Ask in the World Zero Discord.</span>
               </div>
             </div>
 
@@ -336,6 +336,17 @@ const LandingPage = ({ onEnter, playerName, setPlayerName }) => {
                 <BookOpen size={20} className="text-purple-400" />
                 Official Resources
               </h3>
+
+              <button onClick={onOpenWiki} className="w-full flex items-center justify-between p-4 bg-yellow-500/10 hover:bg-yellow-500/20 border border-yellow-500/30 rounded-xl group transition-all">
+                <div className="flex items-center gap-3">
+                  <BookOpen className="text-yellow-400" size={24} />
+                  <div className="text-left">
+                    <div className="text-white font-bold group-hover:text-yellow-400 transition-colors">Game Info Wiki</div>
+                    <div className="text-yellow-400/60 text-xs">Classes, mounts, codes & events</div>
+                  </div>
+                </div>
+                <span className="text-yellow-400 opacity-0 group-hover:opacity-100 transition-all text-lg">→</span>
+              </button>
               
               <a href="https://discord.gg/RRvcg9hMwK" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-4 bg-[#5865F2]/10 hover:bg-[#5865F2]/20 border border-[#5865F2]/30 rounded-xl group transition-all">
                 <div className="flex items-center gap-3">
@@ -1490,6 +1501,26 @@ export default function App() {
   }, [selectedDate, currentPlayer, currentSeason, today, history]);
 
   // --- Main Render ---
+  // Standalone wiki view from the home screen — read-only, no player needed.
+  if (view === 'wiki') {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-900 p-4 md:p-6 font-sans pb-24">
+        <CustomModal {...modalConfig} />
+        <div className="max-w-7xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-500">
+          <div className="flex gap-2 mb-4">
+            <button
+              onClick={() => setView('landing')}
+              className="px-4 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center gap-2 bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10"
+            >
+              ← Back to Home
+            </button>
+          </div>
+          <InfoTab />
+        </div>
+      </div>
+    );
+  }
+
   if (view === 'landing' || !currentPlayer) {
     return (
       <>
@@ -1498,6 +1529,7 @@ export default function App() {
           onEnter={initializePlayer} 
           playerName={playerName} 
           setPlayerName={setPlayerName}
+          onOpenWiki={() => setView('wiki')}
           getSeasonDates={getSeasonDates}
           history={history}
           currentPlayer={currentPlayer}

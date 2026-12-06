@@ -1,5 +1,6 @@
 // Catalog browser for the wiki — searchable, sortable chest/cosmetic tables
 // parsed from the Master Knowledge File v3.8. Display-only.
+// Mounts are NOT here — they have their own database table (src/data/mounts.ts).
 
 import { useEffect, useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
@@ -8,9 +9,9 @@ import {
   AURA_CHESTS,
   COSMETIC_CHESTS,
   COSTUMES,
-  MOUNT_TABLES,
   WEAPON_SKINS,
 } from '../data/catalogs';
+import { MOUNTS } from '../data/mounts';
 import DataTable, { RARITY_ORDER } from './DataTable';
 
 // ---- raw shapes (the generated data files use inferred literal types) ---
@@ -108,11 +109,6 @@ const DATASETS: Record<string, Dataset> = {
     tables: (WEAPON_SKINS as unknown as GenericTable[]).map(normGeneric),
     totalItems: (WEAPON_SKINS as unknown as GenericTable[]).reduce((n, t) => n + t.items.length, 0),
   },
-  mounts: {
-    label: 'Mounts (Cash Shop)',
-    tables: (MOUNT_TABLES as unknown as GenericTable[]).map(normGeneric),
-    totalItems: (MOUNT_TABLES as unknown as GenericTable[]).reduce((n, t) => n + t.items.length, 0),
-  },
   accessories: {
     label: 'Accessories',
     tables: (ACCESSORIES as unknown as GenericTable[]).map(normGeneric),
@@ -133,7 +129,7 @@ export interface CatalogHit {
   rate: string;
 }
 
-/** Search every catalog dataset for an item name. Used by the wiki's global search. */
+/** Search every catalog dataset plus the mounts database. Used by the wiki's global search. */
 export function searchCatalogs(q: string): CatalogHit[] {
   const query = q.trim().toLowerCase();
   if (!query) return [];
@@ -154,6 +150,18 @@ export function searchCatalogs(q: string): CatalogHit[] {
       }
     }
   }
+  for (const m of MOUNTS) {
+    if (`${m.name} ${m.source} ${m.cost}`.toLowerCase().includes(query)) {
+      hits.push({
+        name: m.name,
+        table: 'Mounts',
+        dataset: 'Mounts',
+        datasetKey: 'mounts',
+        rarity: '',
+        rate: m.cost,
+      });
+    }
+  }
   return hits;
 }
 
@@ -167,16 +175,16 @@ function rateValue(v: string): number | null {
 // ---- component ----------------------------------------------------------
 
 interface CatalogBrowserProps {
-  /** 'all' shows every dataset tab; otherwise a single dataset. */
-  kind: 'all' | 'auras';
+  /** 'auras' shows only aura chests; 'cosmetics' shows chests, costumes, skins, accessories. */
+  kind: 'auras' | 'cosmetics';
   /** When set, seeds the browser's search box (from the wiki's global search). */
   seedQuery?: string;
   seedNonce?: number;
 }
 
 export default function CatalogBrowser({ kind, seedQuery, seedNonce }: CatalogBrowserProps) {
-  const datasetKeys = kind === 'auras' ? ['auras'] : ['chests', 'auras', 'costumes', 'skins', 'mounts', 'accessories'];
-  const [dataset, setDataset] = useState(kind === 'auras' ? 'auras' : 'chests');
+  const datasetKeys = kind === 'auras' ? ['auras'] : ['chests', 'costumes', 'skins', 'accessories'];
+  const [dataset, setDataset] = useState(datasetKeys[0]);
   const [tableIdx, setTableIdx] = useState(0);
   const [query, setQuery] = useState('');
   const [sortBy, setSortBy] = useState<'name' | 'rarity' | 'rate'>('rarity');
@@ -265,16 +273,28 @@ export default function CatalogBrowser({ kind, seedQuery, seedNonce }: CatalogBr
             className="w-full pl-9 pr-3 py-2 rounded-lg bg-black/50 border border-white/20 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-yellow-400 text-sm"
           />
         </div>
-        <select
-          value={sortBy}
-          onChange={(e) => setSortBy(e.target.value as 'name' | 'rarity' | 'rate')}
-          className="px-3 py-2 rounded-lg bg-black/50 border border-white/20 text-white text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400"
-          title="Sort search results"
-        >
-          <option value="rarity">Sort: rarest first</option>
-          <option value="name">Sort: name A–Z</option>
-          <option value="rate">Sort: rate / price</option>
-        </select>
+        <div className="flex flex-wrap gap-1.5 items-center">
+          <span className="text-gray-500 text-xs font-semibold">Sort:</span>
+          {(
+            [
+              ['rarity', 'Rarest first'],
+              ['name', 'Name A–Z'],
+              ['rate', 'Rate / price'],
+            ] as const
+          ).map(([key, label]) => (
+            <button
+              key={key}
+              onClick={() => setSortBy(key)}
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors border ${
+                sortBy === key
+                  ? 'bg-yellow-500 text-black border-yellow-500'
+                  : 'bg-white/5 hover:bg-white/10 text-gray-300 border-white/10'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {q && sortedSearch ? (
@@ -297,22 +317,25 @@ export default function CatalogBrowser({ kind, seedQuery, seedNonce }: CatalogBr
         </div>
       ) : (
         <div>
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-2">
-            <select
-              value={table ? table.title : ''}
-              onChange={(e) => setTableIdx(ds.tables.findIndex((t) => t.title === e.target.value))}
-              className="flex-1 px-3 py-2 rounded-lg bg-black/50 border border-white/20 text-white text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400"
-            >
-              {ds.tables.map((t) => (
-                <option key={t.title} value={t.title}>
-                  {t.title}
-                </option>
-              ))}
-            </select>
-            <span className="text-gray-500 text-xs whitespace-nowrap">
-              {ds.tables.length} tables · {ds.totalItems} items
-            </span>
+          {/* Flat table list — tap a table to open it. No dropdown. */}
+          <div className="flex flex-wrap gap-1.5 mb-2">
+            {ds.tables.map((t, i) => (
+              <button
+                key={t.title}
+                onClick={() => setTableIdx(i)}
+                className={`px-2.5 py-1 rounded-full text-xs font-semibold transition-colors border ${
+                  table && t.title === table.title
+                    ? 'bg-yellow-500 text-black border-yellow-500'
+                    : 'bg-white/5 hover:bg-white/10 text-gray-300 border-white/10'
+                }`}
+              >
+                {t.title}
+              </button>
+            ))}
           </div>
+          <p className="text-gray-500 text-xs mb-2">
+            {ds.tables.length} tables · {ds.totalItems} items
+          </p>
           {table && (
             <div>
               <p className="text-gray-500 text-xs mb-2">{table.subtitle}</p>

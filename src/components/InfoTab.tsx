@@ -3,8 +3,7 @@
 // any hyyerr_* key, so it cannot affect saved season history.
 // Rich UI: sticky search with live results (sections + catalog items),
 // sidebar/pill navigation, cards, sortable tables, rarity badges,
-// verified item images (Fandom wiki, with graceful fallback), and a
-// "last updated" footer.
+// item images stored locally in the repo, and a "last updated" footer.
 
 import { useMemo, useState } from 'react';
 import { AlertTriangle, BookOpen, ExternalLink, Info, Lightbulb, Search, X } from 'lucide-react';
@@ -55,8 +54,11 @@ export default function InfoTab() {
   };
 
   const jumpToCatalogHit = (hit: CatalogHit) => {
-    setActiveSection(hit.datasetKey === 'auras' ? 'auras' : 'mounts');
-    setCatalogSeed({ query: hit.name, nonce: Date.now() });
+    const section =
+      hit.datasetKey === 'mounts' ? 'mounts' : hit.datasetKey === 'auras' ? 'auras' : 'cosmetics';
+    setActiveSection(section);
+    // Only the auras/cosmetics sections have a catalog browser to seed.
+    if (section !== 'mounts') setCatalogSeed({ query: hit.name, nonce: Date.now() });
     setQuery('');
   };
 
@@ -90,9 +92,8 @@ export default function InfoTab() {
         </div>
         <p className="text-gray-400 text-sm leading-relaxed">
           Classes, levelling, gear, perks, pets, dungeons, mounts, auras, guild seasons,
-          battlepass, prestige, codes and events — from the HYYRR Master Knowledge File
+          battlepass, prestige, codes and events — from the Master Knowledge File
           v3.8 and the May 2025 CommunityOne guide. No trading values are listed.
-          Mount images are real icons from the World Zero Fandom wiki.
         </p>
         {/* Sticky search */}
         <div className="relative sticky top-2 z-10">
@@ -189,7 +190,7 @@ export default function InfoTab() {
                   </tbody>
                 </table>
               </div>
-              <p className="text-gray-500 text-xs mt-2">Tap a row to open its catalog table.</p>
+              <p className="text-gray-500 text-xs mt-2">Tap a row to open its table.</p>
             </div>
           )}
         </div>
@@ -297,7 +298,7 @@ export default function InfoTab() {
               {active.catalog && (
                 <div className="mb-5">
                   <CatalogBrowser
-                    kind={active.catalog === 'auras' ? 'auras' : 'all'}
+                    kind={active.catalog}
                     seedQuery={catalogSeed?.query}
                     seedNonce={catalogSeed?.nonce}
                   />
@@ -330,11 +331,10 @@ export default function InfoTab() {
       {/* Footer */}
       <p className="text-gray-500 text-xs mt-6 pt-4 border-t border-white/5 leading-relaxed">
         Sources: Master Knowledge File v3.8 (Nov 15, 2026) · May 2025 CommunityOne guide ·
-        Sep 2026 community guides · World Zero Fandom wiki (item images, verified Dec 6, 2026).
-        Class tier notes are September 2026 consensus and predate Crusader and the Oct 30,
-        2026 balance changes. Codes expire fast — a code only counts as working once it
-        redeems in-game. This wiki is display-only and never touches your tracker data.
-        Last updated {WIKI_LAST_UPDATED}.
+        Sep 2026 community guides · World Zero Fandom wiki (item images, stored locally
+        Dec 6, 2026). Class tier notes are September 2026 consensus and predate Crusader
+        and the Oct 30, 2026 balance changes. This wiki is display-only and never touches
+        your tracker data. Last updated {WIKI_LAST_UPDATED}.
       </p>
     </div>
   );
